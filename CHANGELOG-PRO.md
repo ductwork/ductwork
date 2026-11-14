@@ -1,5 +1,27 @@
 # Ductwork Pro Changelog
 
+## [1.2.0]
+
+- feat: add concurrency and rate limiting. Name a shared resource on any transition with `limit_by:` and set its limits under `job_worker.limits` in the configuration file - `concurrency`, `rate` (one entry or a list, each with `limit`, `per` and an optional `burst`) or both. Every step that shares a key draws from the same pool, enforced at claim time across every worker process and host
+- feat: pick the lane with the oldest claimable work on each job worker poll - unkeyed work and every limit key compete in one ordering, a key at its concurrency limit or blocked on its rate is passed over instead of walked past, and a keyed claim refused after the snapshot was read falls through to unkeyed work
+- feat: raise at worker boot when a `limit_by` key has no entry under `job_worker.limits`, when an entry declares neither `concurrency` nor `rate`, or when two rate entries share a period after redundant ones are dropped - a referenced key with no usable entry would otherwise be silently unlimited. A configured key with no `limit_by` reference logs a warning
+- feat: add `Ductwork::Pro.validate!`, which loads the pipeline definitions and runs the same `limit_by` key checks - callable from a test suite, and run at worker boot via the CLI on `start`
+- feat: add migrations for the `ductwork_limits` and `ductwork_limit_buckets` tables and a nullable `limit_key` on `ductwork_availabilities` and `ductwork_executions`, with an index on executions for deriving the concurrency count, built online so it does not block writes on an existing table
+- feat: narrow the availability claim index to unkeyed work and add a keyed claim index, so a saturated limit key is excluded from the access path instead of walked past
+- feat: create a `ductwork_limits` row per configured key and a `ductwork_limit_buckets` row per rate entry once per boot, before the supervisor forks. Creates only - `tokens`, `last_refilled_at` and `blocked_until` are live state a restarting host must not reset - so a whole fleet booting at once races safely
+- feat: raise at worker boot when the `limit_key` columns are missing, naming them and the generator to run - an upgraded install that skipped the migrations would otherwise fail on every claim and enqueue
+- fix: skip Pro migrations that already exist when the install generator is run again - an existing migration that had been edited or reformatted aborted the generator before it created the new ones
+- fix: halt a `collapse` target that never became runnable when its firing branch halts mid fan-in
+- fix: revive a never-run `collapse` target as `in_progress` and re-enqueue failed payload-fed steps from their input payloads
+- fix: resolve the run when an `expand`'s final transaction is complete
+- fix: write an eager `expand`'s fan-in barrier counters in the same transaction as `commit_success!`
+- fix: guard `Execution#timed_out!` with the same `completed_at` compare-and-set as `succeeded!`, `errored!` and `crashed!`
+- fix: write `ductwork_branch_links` with `upsert_all` instead of an `insert_all` conflict-skip
+- fix: replace usages of `ActiveRecord::Base.connection` with `Ductwork::Record.adapter` and similar
+- chore: bump dependency on `ductwork` to v1.5.0
+- chore: require Ruby 3.3 or newer, matching `ductwork` v1.5.0
+- chore: point the gem's documentation link at the Pro getting started page
+
 ## [1.1.2]
 
 - fix: remove unnecessary setting of configuration object during class-level evaluation - this catches up with OSS changes
