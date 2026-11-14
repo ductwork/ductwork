@@ -7,11 +7,11 @@ appraise "rails-7.2" do
 end
 
 appraise "rails-8.0" do
-  gem "rails", "8.0.5.1"
+  gem "rails", "8.0.5.2"
 end
 
 appraise "rails-8.1" do
-  gem "rails", "8.1.4"
+  gem "rails", "8.1.4.1"
 end
 
 appraise "rails-edge" do
