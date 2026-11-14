@@ -7,10 +7,12 @@ RSpec.describe Ductwork::Tuple do
   let(:last_set_at) { Time.current }
 
   describe "validations" do
+    let(:run) { build(:run) }
+
     it "is invalid if the key is blank" do
       key = "                       "
 
-      tuple = described_class.new(key:, first_set_at:, last_set_at:)
+      tuple = described_class.new(run:, key:, first_set_at:, last_set_at:)
 
       expect(tuple).not_to be_valid
       expect(tuple.errors.full_messages).to eq(["Key can't be blank"])
@@ -19,7 +21,7 @@ RSpec.describe Ductwork::Tuple do
     it "is invalid if the first set at is blank" do
       first_set_at = nil
 
-      tuple = described_class.new(key:, first_set_at:, last_set_at:)
+      tuple = described_class.new(run:, key:, first_set_at:, last_set_at:)
 
       expect(tuple).not_to be_valid
       expect(tuple.errors.full_messages).to eq(["First set at can't be blank"])
@@ -28,14 +30,14 @@ RSpec.describe Ductwork::Tuple do
     it "is invalid if the last set at is blank" do
       last_set_at = nil
 
-      tuple = described_class.new(key:, first_set_at:, last_set_at:)
+      tuple = described_class.new(run:, key:, first_set_at:, last_set_at:)
 
       expect(tuple).not_to be_valid
       expect(tuple.errors.full_messages).to eq(["Last set at can't be blank"])
     end
 
     it "is valid otherwise" do
-      tuple = described_class.new(key:, first_set_at:, last_set_at:)
+      tuple = described_class.new(run:, key:, first_set_at:, last_set_at:)
 
       expect(tuple).to be_valid
     end

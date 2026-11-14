@@ -2,6 +2,7 @@
 
 RSpec.describe Ductwork::Branch do
   describe "validations" do
+    let(:run) { build(:run) }
     let(:pipeline_klass) { "MyPipeline" }
     let(:last_advanced_at) { Time.current }
     let(:status) { described_class.statuses.keys.sample }
@@ -9,6 +10,7 @@ RSpec.describe Ductwork::Branch do
 
     it "is invalid if the `pipeline_klass` is not present" do
       branch = described_class.new(
+        run:,
         last_advanced_at:,
         status:,
         started_at:
@@ -21,6 +23,7 @@ RSpec.describe Ductwork::Branch do
 
     it "is invalid if the `last_advanced_at` is not present" do
       branch = described_class.new(
+        run:,
         pipeline_klass:,
         status:,
         started_at:
@@ -32,6 +35,7 @@ RSpec.describe Ductwork::Branch do
 
     it "is invalid if `status` is not present" do
       branch = described_class.new(
+        run:,
         pipeline_klass:,
         last_advanced_at:,
         started_at:
@@ -44,6 +48,7 @@ RSpec.describe Ductwork::Branch do
 
     it "is invalid if `started_at` is not present" do
       branch = described_class.new(
+        run:,
         pipeline_klass:,
         last_advanced_at:,
         status:
@@ -55,6 +60,7 @@ RSpec.describe Ductwork::Branch do
 
     it "is valid otherwise" do
       branch = described_class.new(
+        run:,
         pipeline_klass:,
         last_advanced_at:,
         status:,

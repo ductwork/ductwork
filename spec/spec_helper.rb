@@ -13,7 +13,7 @@ require "rails/generators"
 Rails::Generators.invoke(
   "ductwork:install",
   ["--force"],
-  destination_root: Rails.root.join("spec", "internal").to_s
+  destination_root: File.expand_path("internal", __dir__)
 )
 Combustion.initialize!(:active_record, :action_controller, :action_view) do
   config.action_dispatch.show_exceptions = :none

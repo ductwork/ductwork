@@ -6,37 +6,39 @@ RSpec.describe Ductwork::Step do
     let(:klass) { "MyStep" }
     let(:status) { "in_progress" }
     let(:to_transition) { :expand }
+    let(:run) { build(:run) }
+    let(:branch) { build(:branch, run:) }
 
     it "is invalid if the `node` is not present" do
-      step = described_class.new(klass:, status:, to_transition:)
+      step = described_class.new(run:, branch:, klass:, status:, to_transition:)
 
       expect(step).not_to be_valid
       expect(step.errors.full_messages).to eq(["Node can't be blank"])
     end
 
     it "is invalid if the `klass` is not present" do
-      step = described_class.new(node:, status:, to_transition:)
+      step = described_class.new(run:, branch:, node:, status:, to_transition:)
 
       expect(step).not_to be_valid
       expect(step.errors.full_messages).to eq(["Klass can't be blank"])
     end
 
     it "is invalid if the `status` is not present" do
-      step = described_class.new(node:, klass:, to_transition:)
+      step = described_class.new(run:, branch:, node:, klass:, to_transition:)
 
       expect(step).not_to be_valid
       expect(step.errors.full_messages).to eq(["Status can't be blank"])
     end
 
     it "is invalid if the `to_transition` is not present" do
-      step = described_class.new(node:, klass:, status:)
+      step = described_class.new(run:, branch:, node:, klass:, status:)
 
       expect(step).not_to be_valid
       expect(step.errors.full_messages).to eq(["To transition can't be blank"])
     end
 
     it "is valid otherwise" do
-      step = described_class.new(node:, klass:, status:, to_transition:)
+      step = described_class.new(run:, branch:, node:, klass:, status:, to_transition:)
 
       expect(step).to be_valid
     end

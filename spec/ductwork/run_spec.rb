@@ -2,6 +2,7 @@
 
 RSpec.describe Ductwork::Run do
   describe "validations" do
+    let(:pipeline) { build(:pipeline) }
     let(:pipeline_klass) { "MyPipeline" }
     let(:definition) { JSON.dump({}) }
     let(:definition_sha1) { Digest::SHA1.hexdigest(definition) }
@@ -11,6 +12,7 @@ RSpec.describe Ductwork::Run do
 
     it "is invalid if pipeline klass is blank" do
       run = described_class.new(
+        pipeline:,
         definition:,
         definition_sha1:,
         status:,
@@ -24,6 +26,7 @@ RSpec.describe Ductwork::Run do
 
     it "is invalid if definition is blank" do
       run = described_class.new(
+        pipeline:,
         pipeline_klass:,
         definition_sha1:,
         status:,
@@ -37,6 +40,7 @@ RSpec.describe Ductwork::Run do
 
     it "is invalid if definition sha1 is blank" do
       run = described_class.new(
+        pipeline:,
         pipeline_klass:,
         definition:,
         status:,
@@ -50,6 +54,7 @@ RSpec.describe Ductwork::Run do
 
     it "is invalid if status is blank" do
       run = described_class.new(
+        pipeline:,
         pipeline_klass:,
         definition:,
         definition_sha1:,
@@ -63,6 +68,7 @@ RSpec.describe Ductwork::Run do
 
     it "is invalid if triggered at is blank" do
       run = described_class.new(
+        pipeline:,
         pipeline_klass:,
         definition:,
         definition_sha1:,
@@ -76,6 +82,7 @@ RSpec.describe Ductwork::Run do
 
     it "is invalid if started at is blank" do
       run = described_class.new(
+        pipeline:,
         pipeline_klass:,
         definition:,
         definition_sha1:,
@@ -89,6 +96,7 @@ RSpec.describe Ductwork::Run do
 
     it "is valid otherwise" do
       run = described_class.new(
+        pipeline:,
         pipeline_klass:,
         definition:,
         definition_sha1:,
