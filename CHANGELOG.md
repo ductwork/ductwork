@@ -1,6 +1,6 @@
 # Ductwork Changelog
 
-## [1.5.1] (Unreleased)
+## [1.5.1]
 
 - chore: exclude some extraneous files and directories from the gem bundle
 
