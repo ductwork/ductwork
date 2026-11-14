@@ -272,7 +272,7 @@ and contemporaneous understandings and agreements whether written or oral.
 
 13.2 Amendment. Licensor reserves the right, in its sole discretion, to amend
 this Agreement from time to time. Amendments to this Agreement can be located
-at: https://github.com/ductwork/ductwork/blob/main/COMM-LICENSE.txt
+at: https://github.com/ductwork/ductwork/blob/main/PRO-LICENSE.txt
 
 13.3 Assignment. You may not assign this Agreement or any of its rights under
 this Agreement without the prior written consent of Licensor and any attempted
