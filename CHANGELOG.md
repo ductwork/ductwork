@@ -1,5 +1,9 @@
 # Ductwork Changelog
 
+## [1.5.1] (Unreleased)
+
+- chore: exclude some extraneous files and directories from the gem bundle
+
 ## [1.5.0]
 
 - fix: re-enqueue the failed step when reviving a branch halted with `job_crashes_exhausted` - revive re-advanced it as if the job had succeeded, passing a missing return value downstream

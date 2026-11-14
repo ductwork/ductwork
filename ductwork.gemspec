@@ -22,17 +22,17 @@ Gem::Specification.new do |spec|
 
   gemspec = File.basename(__FILE__)
   excludes = %w[
-    bin/ log/ gemfiles/ spec/ rubocop/ .git .github .rspec .rubocop.yml
-    .ruby-version Gemfile Appraisals CODE_OF_CONDUCT.md config.ru
+    bin/ log/ gemfiles/ spec/ rubocop/
+    .git .github .rspec .rubocop.yml .ruby-version .claude .saturnci
+    Gemfile Appraisals Rakefile CODE_OF_CONDUCT.md CLAUDE.md
+    config.ru
   ]
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|
     ls.readlines("\x0", chomp: true).reject do |f|
       (f == gemspec) || f.start_with?(*excludes)
     end
   end
-  spec.bindir = "exe"
-  spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
-  spec.require_paths = %w[app config lib]
+  spec.require_paths = %w[lib]
 
   rails_version_constraint = [">= 7.1", "< 8.3"]
   spec.add_dependency "actionpack", rails_version_constraint
