@@ -2,33 +2,32 @@
 
 module Ductwork
   module FaultInjection
-    ENV_KEY = "DUCTWORK_FAULT"
-
     class << self
       def failpoint(key)
-        return if !ENV.key?(ENV_KEY)
+        armed = @armed
 
-        spec = ENV.fetch(ENV_KEY, "").split(":")
+        return if armed.nil?
+        return if armed[0] != key.to_sym
 
-        return if spec[0] != key.to_s
+        action = armed[1]
 
-        warn "FAULT FIRING: #{spec[0]} -> #{spec[1]} (pid=#{::Process.pid})"
+        warn "FAULT FIRING: #{key} -> #{action} (pid=#{::Process.pid})"
 
-        case spec[1]
-        when "kill" then ::Process.kill(:KILL, ::Process.pid)
-        when "raise" then raise "FaultInjection: #{key}"
-        when "sleep" then sleep(1)
-        when "exit" then exit!(1)
+        case action
+        when :kill then ::Process.kill(:KILL, ::Process.pid)
+        when :raise then raise "FaultInjection: #{key}"
+        when :sleep then sleep(1)
+        when :exit then exit!(1)
         end
       end
 
       def with(key, action)
-        previous_value = ENV.fetch(ENV_KEY, nil)
-        ENV[ENV_KEY] = "#{key}:#{action}"
+        previous = @armed
+        @armed = [key.to_sym, action.to_sym].freeze
 
         yield
       ensure
-        ENV[ENV_KEY] = previous_value
+        @armed = previous
       end
     end
   end

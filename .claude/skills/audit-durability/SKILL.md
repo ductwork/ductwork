@@ -203,7 +203,7 @@ The three legitimate layers, each owning exactly one semantic class:
 ## Step 4 — Fault-injection coverage cross-check
 
 Ductwork has a named-checkpoint fault harness
-(`lib/ductwork/fault_injection.rb`, driven by `DUCTWORK_FAULT`, supporting
+(`lib/ductwork/fault_injection.rb`, armed in-process via `FaultInjection.with`, supporting
 `kill`, `raise`, `sleep`, `exit`), with crash-window specs in
 `spec/integration/durability/`.
 

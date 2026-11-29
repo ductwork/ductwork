@@ -95,7 +95,7 @@ new one:
 - `Ductwork::BranchClaim` — branch claiming CAS.
 - `Ductwork::RowLockingExecutionClaim` / `OptimisticLockingExecutionClaim` —
   the adapter-split job claim strategies.
-- `Ductwork::FaultInjection.checkpoint(:name)` — named crash points, driven
-  by the `DUCTWORK_FAULT` env var.
+- `Ductwork::FaultInjection.failpoint(:name)` — named crash points, armed
+  in-process via `FaultInjection.with(:name, :action)`.
 - `Ductwork::MigrationHelper` — adapter capability predicates for migrations.
 - `Ductwork::Step::ADVANCEABLE_STATUSES` — the shared advanceable predicate.
