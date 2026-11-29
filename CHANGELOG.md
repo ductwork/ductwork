@@ -1,5 +1,9 @@
 # Ductwork Changelog
 
+## [1.5.2] (Unreleased)
+
+- fix: open the outermost claim-fence transaction at `READ COMMITTED` on MySQL and Trilogy - under InnoDB's default `REPEATABLE READ` the fence's first plain read fixed the snapshot before it waited on the parent-branch or run lock, so branches finishing together each saw the other as still `advancing`; the last sibling skipped the `collapse`/`combine` target and the last branch skipped the run's terminal-state resolution, leaving the run `in_progress` forever. PostgreSQL was unaffected. `READ COMMITTED` requires row-based binary logging (`binlog_format=ROW` or `MIXED`, the default since MySQL 5.7.7)
+
 ## [1.5.1]
 
 - chore: exclude some extraneous files and directories from the gem bundle

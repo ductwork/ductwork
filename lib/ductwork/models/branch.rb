@@ -88,10 +88,17 @@ module Ductwork
     # diverged, skip recovery, and strand the branch in `advancing`. Anchoring to
     # the captured token still detects a genuine divergence (another advancer
     # reclaimed it => the DB token changed to a value we never held).
+    #
+    # NOTE: the fence is also where sibling state gets read to decide a fan-in
+    # (`collapse`/`combine`) or the run's terminal state, each serialized on a
+    # row lock (the parent branch, the run). Those decisions need every plain
+    # read to see what was committed before the lock was granted, which is why
+    # the outermost fence pins the isolation level on MySQL -- see
+    # `claim_fence_transaction_options`.
     def with_claim_fence(&block)
       fence_token = @claim_fence_token || claim_token
 
-      Ductwork::Record.transaction do
+      Ductwork::Record.transaction(**claim_fence_transaction_options) do
         if self.class.where(id:).lock.pick(:claim_token) == fence_token
           block.call
           true
@@ -197,6 +204,33 @@ module Ductwork
     end
 
     private
+
+    # NOTE: InnoDB defaults to REPEATABLE READ, where a transaction's plain
+    # (non-locking) reads all use the snapshot fixed by its FIRST plain read.
+    # Locking reads (`lock.pick`, `lock!`) see the latest committed rows but do
+    # not move that snapshot. Inside the fence the first plain read (e.g.
+    # `latest_step`) happens before the wait on the parent-branch or run lock,
+    # so the sibling check that follows the lock would run against a snapshot
+    # older than the lock: two branches finishing together each see the other
+    # as still `advancing`, both skip the fan-in / run resolution, and nothing
+    # ever re-triggers it. READ COMMITTED takes a fresh snapshot per statement
+    # -- the semantics Postgres already gives us and this code is written
+    # against -- so a read after a lock sees everything committed before it.
+    #
+    # Rails cannot change the isolation level of a transaction that is already
+    # open (it raises), so a nested fence, or one inside a host transaction,
+    # joins at whatever level the outer transaction has.
+    def claim_fence_transaction_options
+      return {} unless Ductwork::Record.adapter.match?(/mysql|trilogy/)
+
+      joining = Ductwork::Record.connection_pool.with_connection(&:transaction_open?)
+
+      if joining
+        {}
+      else
+        { isolation: :read_committed }
+      end
+    end
 
     def advanceable_step?(step)
       step.present? && Ductwork::Step::ADVANCEABLE_STATUSES.include?(step.status)
