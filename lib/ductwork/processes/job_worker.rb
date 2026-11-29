@@ -85,7 +85,7 @@ module Ductwork
             end
 
             if execution.present?
-              Ductwork::FaultInjection.checkpoint(:after_job_claim)
+              Ductwork::FaultInjection.failpoint(:after_job_claim)
 
               Ductwork.wrap_with_app_executor do
                 execution.call(pipeline, owner_process_id)

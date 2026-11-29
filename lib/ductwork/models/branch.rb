@@ -52,7 +52,7 @@ module Ductwork
       branch = branch_claim.latest
 
       if branch.present?
-        Ductwork::FaultInjection.checkpoint(:after_branch_claim)
+        Ductwork::FaultInjection.failpoint(:after_branch_claim)
 
         yield branch, branch_claim.transition, branch_claim.advancement
 

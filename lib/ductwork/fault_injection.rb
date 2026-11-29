@@ -5,7 +5,7 @@ module Ductwork
     ENV_KEY = "DUCTWORK_FAULT"
 
     class << self
-      def checkpoint(key)
+      def failpoint(key)
         return if !ENV.key?(ENV_KEY)
 
         spec = ENV.fetch(ENV_KEY, "").split(":")

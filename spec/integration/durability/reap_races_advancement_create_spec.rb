@@ -39,7 +39,7 @@ RSpec.describe "Reaper destroys a Process record while it is mid-claim", :no_tra
       end
     end
 
-    sleep(0.3) # give the child time to reach the checkpoint and start sleeping
+    sleep(0.3) # give the child time to reach the failpoint and start sleeping
     Ductwork::Process.find_by(pid:)&.reap!(:process_supervisor, force: true)
     Process.wait(pid)
 

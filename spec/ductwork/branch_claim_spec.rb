@@ -68,7 +68,7 @@ RSpec.describe Ductwork::BranchClaim do
           # survivor. Whichever position the survivor lands in the sample, the
           # walk has to reach it instead of giving up on the first lost race --
           # the sample is randomized, so the assertion holds for every ordering.
-          allow(Ductwork::FaultInjection).to receive(:checkpoint) do |key|
+          allow(Ductwork::FaultInjection).to receive(:failpoint) do |key|
             if key == :after_branch_candidate_select
               Ductwork::Branch
                 .where(id: stolen_branches.map(&:id))
@@ -98,7 +98,7 @@ RSpec.describe Ductwork::BranchClaim do
 
       context "when competing advancers win the race on every sampled candidate" do
         before do
-          allow(Ductwork::FaultInjection).to receive(:checkpoint) do |key|
+          allow(Ductwork::FaultInjection).to receive(:failpoint) do |key|
             if key == :after_branch_candidate_select
               Ductwork::Branch
                 .where(pipeline_klass:)
@@ -289,7 +289,7 @@ RSpec.describe Ductwork::BranchClaim do
         # referencing it -- `delete_all` bypasses `dependent: :nullify` (no
         # advancement exists yet to nullify), leaving the FK check on the
         # subsequent insert to fail exactly like a real concurrent reap would.
-        allow(Ductwork::FaultInjection).to receive(:checkpoint) do |key|
+        allow(Ductwork::FaultInjection).to receive(:failpoint) do |key|
           Ductwork::Process.where(id: process.id).delete_all if key == :before_advancement_create
         end
       end

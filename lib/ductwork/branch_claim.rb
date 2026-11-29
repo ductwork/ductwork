@@ -33,7 +33,7 @@ module Ductwork
 
       return log_no_branches if ids.blank?
 
-      Ductwork::FaultInjection.checkpoint(:after_branch_candidate_select)
+      Ductwork::FaultInjection.failpoint(:after_branch_candidate_select)
 
       claimed_id = claim_and_setup_records(ids, process)
 
@@ -133,7 +133,7 @@ module Ductwork
 
         branch = Branch.find(id)
         @transition = find_or_create_transition(branch, now)
-        Ductwork::FaultInjection.checkpoint(:before_advancement_create)
+        Ductwork::FaultInjection.failpoint(:before_advancement_create)
         @advancement = transition.advancements.create!(
           process: process,
           started_at: now,

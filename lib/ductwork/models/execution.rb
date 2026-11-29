@@ -35,7 +35,7 @@ module Ductwork
 
       begin
         output_payload = instance.execute
-        Ductwork::FaultInjection.checkpoint(:during_job_execution)
+        Ductwork::FaultInjection.failpoint(:during_job_execution)
       rescue StandardError => e
         errored!(e, owner_process_id)
         log_job_executed(pipeline, "error")

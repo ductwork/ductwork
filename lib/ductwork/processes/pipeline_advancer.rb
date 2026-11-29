@@ -79,7 +79,7 @@ module Ductwork
 
               branch.advance!(transition, advancement)
 
-              Ductwork::FaultInjection.checkpoint(:after_branch_advancement)
+              Ductwork::FaultInjection.failpoint(:after_branch_advancement)
             ensure
               @branch = nil
               @original_claim_token = nil
