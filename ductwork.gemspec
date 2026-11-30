@@ -23,8 +23,8 @@ Gem::Specification.new do |spec|
   gemspec = File.basename(__FILE__)
   excludes = %w[
     bin/ log/ gemfiles/ spec/ rubocop/
-    .git .github .rspec .rubocop.yml .ruby-version .claude .saturnci
-    Gemfile Appraisals Rakefile CODE_OF_CONDUCT.md CLAUDE.md
+    .git .github .rspec .rubocop.yml .ruby-version .agents .saturnci
+    Gemfile Appraisals Rakefile CODE_OF_CONDUCT.md AGENTS.md
     config.ru
   ]
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|
